@@ -90,6 +90,17 @@ html.fanScreen article:has(#fan){position:fixed;inset:0;z-index:1000;width:100%;
 @media(max-width:600px){html:not(.fanScreen) #tools:has(#openFan) .scale{margin:0 0 0 auto}}
 .fanScreen #tools #screenName:focus-visible,.fanScreen #tools button:focus-visible{outline:3px solid #943116;outline-offset:-3px}
 .fanScreen #tools button{touch-action:manipulation}
+.bioLabel,#screenHint{display:none}.fanScreen #fan .hasBio :is(.short,.full){display:none}.fanScreen #fan .hasBio .showBio{display:block}.fanScreen #tools #screenHint:not([hidden]){display:block;grid-column:1/-1;grid-row:3;text-align:center;padding:6px 0;font:14px/1.3 Arial;color:#344a51}
+.fanScreen #tools #screenChoice:not([hidden]){display:block;min-width:0;max-width:100%;background:#fffdf6;padding:0;border-top:1px solid #182b32;color:#182b32;overflow:hidden}
+.fanScreen .factHead{display:flex;align-items:stretch;gap:3px;background:#182b32;color:white;padding:2px}.fanScreen .factHead button{padding:4px 8px;border:0;background:#182b32;color:white}.fanScreen #tools #screenName{gap:5px;text-align:left}.fanScreen #screenName span{white-space:normal;overflow-wrap:anywhere;line-height:1.12}.fanScreen #screenName b{font:600 14px Arial;white-space:nowrap}.fanScreen #screenRoot{border-left:1px solid #c1cccb;font-size:14px}.fanScreen #dismissFacts{font:25px Arial;border-left:1px solid #c1cccb}
+#screenFacts{padding:6px 12px 8px;text-align:left;overflow:auto;max-height:min(28dvh,230px);font:15px/1.35 Arial;touch-action:pan-y;overscroll-behavior:contain;overflow-wrap:anywhere;white-space:normal}#screenFacts small,#screenFacts strong{display:inline-block;font:600 13px Arial;color:#833110;margin:3px 8px 3px 0;letter-spacing:normal;text-transform:none}#screenFacts [data-fact]{display:grid;grid-template-columns:94px minmax(0,1fr);padding:3px 0;gap:5px}#screenFacts [data-fact]+[data-fact]{border-top:1px solid #e1ddcf}#screenFacts [data-fact] b{font-size:14px;color:#29444b}
+@media(max-width:370px){.fanScreen .factHead button{padding:3px 5px}.fanScreen #screenName span{font-size:15px}#screenFacts{font-size:14px;padding:4px 8px}#screenFacts [data-fact]{grid-template-columns:80px minmax(0,1fr)}#screenFacts [data-fact] b{font-size:13px}}
+@media(orientation:landscape) and (min-width:620px){html.fanScreen article:has(#screenChoice:not([hidden])){grid-template-columns:auto auto minmax(0,1fr) clamp(292px,37vw,395px)}.fanScreen article:has(#screenChoice:not([hidden])) #work #plot:not(.map){grid-column:1/4}.fanScreen #tools #screenChoice:not([hidden]){grid-column:4;grid-row:2;min-height:0;border-left:1px solid #182b32;display:flex;align-items:stretch;flex-direction:column;gap:0}.fanScreen #screenFacts{max-height:none;min-height:0}.fanScreen #screenFacts [data-fact]{display:block;padding:7px 0}.fanScreen #screenFacts [data-fact] b{display:block;margin-bottom:3px}.fanScreen .factHead{flex-wrap:wrap}.fanScreen #tools #screenName{flex-basis:100%}.fanScreen #screenRoot{border:0}.fanScreen #dismissFacts{margin-left:auto}.fanScreen article:has(#screenChoice:not([hidden])) #tools .rings{grid-column:2/5;justify-self:center;transform:translateX(-48px)}.fanScreen article:has(#screenChoice:not([hidden])) #tools .scale{justify-self:end}}
+
+.fanScreen #screenFacts:focus-visible{outline:2px solid #833110;outline-offset:-2px}.fanScreen #fan [data-id]:focus:not(:focus-visible){outline:none}.fanScreen #screenChoice .factHead{flex-shrink:0}.fanScreen .factHead #screenRoot[hidden]{display:none}
+@media (orientation:landscape) and (min-width:620px) and (max-width:760px){.fanScreen #tools #closeFan,.fanScreen #tools #backSelection{font-size:13px;padding:3px 4px;margin:4px 1px}.fanScreen article #tools .rings{gap:2px}.fanScreen article #tools .rings #depth{font-size:12px!important}.fanScreen article #tools .rings #allDepth{padding-inline:3px}.fanScreen article:has(#screenChoice:not([hidden])) #tools .rings{transform:translateX(-11px)}}
+
+@media (max-width:370px) and (orientation:portrait){#screenChoice.longName #screenFacts{max-height:23dvh}}
 #life .question select{width:100%;display:block;min-height:50px;border:0;border-bottom:2px solid var(--ink);border-radius:0;font:700 clamp(17px,3vw,26px) Georgia;padding:4px 0;background:#faf8f1;color:var(--ink)}#lifeFilters>summary,.method>summary,.missing>summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:bold;color:#773519}#lifeFilters .lifeFilters{padding-bottom:10px}#life .lifeTotal{margin:8px 0;font:18px Georgia}#life .note{font:15px/1.45 Arial;margin:7px 0 16px}#life .bucket>summary{min-height:72px;justify-content:start;padding:12px 2px;gap:8px}#life .bucket>summary span{font-size:17px;flex:1;min-width:0}#life .bucket small{display:block;color:#444f50;font:14px/1.45 Arial;text-transform:none;letter-spacing:0;margin-top:3px}#life .bucket>summary b{font:600 16px Georgia;max-width:42%;text-align:right;color:#813014}#life .bucket[open]>summary{background:#ede7d9}#life .bucket .missing>summary{display:list-item;padding-left:4px}#life .bucket .missing>summary:before{display:none}#life .lifeRow>span{min-width:0;overflow-wrap:anywhere}#life .lifeRow strong{white-space:nowrap}#life .bucket .row{min-height:48px}#life .missing .row{text-align:left;overflow-wrap:anywhere}#life .method{border-top:1px solid var(--line)}.album{border-bottom:1px solid var(--line);margin:18px auto;padding:10px 0;max-width:650px}.album h3{margin:10px 0 16px;font:700 24px Georgia;letter-spacing:0;text-transform:none}.album>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:center;max-width:460px;margin:auto}.album button{display:flex;flex-direction:column;align-items:center;border:0;padding:0;gap:8px;font-size:15px;overflow-wrap:anywhere}.album img,.portrait img{width:100%;height:auto;max-width:200px;display:block;margin:auto}.album button img{object-fit:contain;flex:1;max-height:300px}.album button span{min-height:44px;text-decoration:underline}.portrait{text-align:center;margin:15px auto}.portrait small{display:block;margin-top:7px}.portrait img{max-width:148px}@media(max-width:450px){#life .bucket>summary b{max-width:32%;font-size:15px}#life .bucket>summary span{font-size:16px}#life .question select{font-size:17px!important}#life .lifeTotal{font-size:16px}.album button img{max-height:235px}}
 #life .lifeRow>span{flex:1 1 0;white-space:normal}#life .lifeRow>strong{flex:0 0 auto;color:var(--ink);font:700 17px Georgia}#life .bucket>summary b{max-width:43%;line-height:1.35}#life .lifeRow em{display:block;white-space:normal}#life .bucket>summary span{flex:1 1 auto}#life .lifeRow .lineKey{white-space:normal;flex-wrap:wrap;max-width:100%}#life .lifeRow{padding-block:12px}#life .missing button{white-space:normal}#life .lifeRow b{display:block}#life .lifeTotal{line-height:1.3}#life .lifeTotal strong{font-variant-numeric:lining-nums}#life .question select{max-width:100%}#life .bucket .note{margin:8px 0}#life .lifeRow .lineKey i{flex-shrink:0}
 #lifeBranches{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}#lifeBranches button{min-height:44px;flex:1 1 auto;padding:7px 10px;font:700 14px Arial;white-space:normal;overflow-wrap:anywhere;line-height:1.2;color:var(--ink);background:#fffdf6;border:1px solid #53656a}#lifeBranches button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:inset 0 0 0 1px var(--ink)}#lifeBranches button[aria-pressed=true]:before{content:'✓ ';font-weight:bold}#lifeBranches button:focus-visible{outline:3px solid #ae4118;outline-offset:2px}#sharing label[hidden]{display:none}#lifeFilters>summary{min-height:44px}#lifeBranches button:hover{border-color:var(--ink)}@media(max-width:680px){#lifeBranches{display:grid;grid-template-columns: minmax(0,0.78fr) minmax(0,1fr) minmax(0,1.42fr);gap:5px}#lifeBranches button{padding:5px 2px;font-size:14px}#lifeB0{grid-row:span 2}#lifeBranches:has(button:nth-child(3):last-child){grid-template-columns:0.75fr 1fr 1.25fr}#lifeBranches:has(button:nth-child(3):last-child) #lifeB0{grid-row:auto}}
@@ -126,7 +137,7 @@ function gesture(el,pan,scale,tap){let ps=new Map(),moved=false,origin,prevTap=0
  el.addEventListener('dragstart',block);
  function pos(e){const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
  function pair(){const [a,b]=[...ps.values()];return b?[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]:[...a,0]}
- el.onpointerdown=e=>{if(e.button!==0||e.target.closest('button,a,input,select,.float'))return;if(!ps.size){moved=false;origin=pos(e)}else moved=true;ps.set(e.pointerId,pos(e));if(el.hasPointerCapture(e.pointerId)===false)try{el.setPointerCapture(e.pointerId)}catch{}};
+ el.onpointerdown=e=>{if(e.button!==0||e.target.closest('button,a,input,select,.float'))return;if(inFanScreen()&&el===$('plot'))e.preventDefault();if(!ps.size){moved=false;origin=pos(e)}else moved=true;ps.set(e.pointerId,pos(e));if(el.hasPointerCapture(e.pointerId)===false)try{el.setPointerCapture(e.pointerId)}catch{}};
  el.onpointermove=e=>{if(!ps.has(e.pointerId))return;let [x,y,d]=pair(),p=pos(e);if(!moved&&Math.hypot(p[0]-origin[0],p[1]-origin[1])<4)return;moved=true;ps.set(e.pointerId,p);let [xx,yy,dd]=pair();if(d&&dd)scale(dd/d,x,y);pan(xx-x,yy-y)};
  el.onpointerup=e=>{if(!ps.has(e.pointerId))return;if(Math.hypot(...pos(e).map((v,j)=>v-origin[j]))>7)moved=true;ps.delete(e.pointerId);if(moved)prevTap=0;if(!moved){const p=pos(e),t=Date.now();if(t-prevTap<300 && Math.hypot(...p.map((v,j)=>v-(el.prev||[])[j]))<20)scale(1.9,...p);else tap(...p);prevTap=t;el.prev=p}};
  el.onpointercancel=el.onlostpointercapture=e=>{if(ps.delete(e.pointerId)){moved=true;prevTap=0}};
@@ -198,19 +209,19 @@ function fan(reset=true){stop();mode='fan';scope=0;if(reset)fanView={z:1,x:0,y:0
  let body=fanCells.map(({i,a,b,r,R,n})=>{let mid=(a+b)/2,pt=xy((r+R)/2,mid),rot=mid*180/Math.PI-(mid>Math.PI/2&&mid<Math.PI*1.5?180:0),arc=Math.min(2*(r+7)*Math.tan((b-a)/2),2*Math.sqrt(R*R-(R-12)**2))*.89;let angle=mid*180/Math.PI;
  let path=`M${xy(r,a)} L${xy(R,a)} A${R} ${R} 0 0 1 ${xy(R,b)} L${xy(r,b)} A${r} ${r} 0 0 0 ${xy(r,a)}Z`;
  const label=full=>{let name=full?at(i).split(/ [•·] /)[0]:surname(i);let {rows,size}=linesFor(name,band-27,arc<12?arc*.91:arc,full?21:26);if(i===14&&arc>56){rows=['Raymond','Bontemps-','Bonne'];size=Math.min(21,arc/3.6,(band-27)/Math.max(...rows.map(lengthOf)))}return `<text class="${full?'full':'short'}" text-anchor="middle" style="font-size:${size}px">${rows.map((t,j)=>`<tspan x="0" y="${(j-(rows.length-1)/2)*size*1.1+size*.36}">${esc(t)}${j===rows.length-1||t.endsWith('-')?'':' '}</tspan>`).join('')}</text>`};
- return `<g role="button" tabindex="0" data-id="${i}" aria-label="${esc(at(i))}${risk(i)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFan(${i},true)}" onfocus="reveal(${i})"><title>${esc(at(i))} · ${i}${risk(i)}</title><path d="${path}" fill="${colors[branch(i)]}" stroke="#283331" stroke-width="${risk(i)?1.8:.85}" vector-effect="non-scaling-stroke" ${risk(i)?'stroke-dasharray="5 3"':''}/><g transform="translate(${pt})rotate(${rot})">${label(false)}${label(true)}</g></g>`}).join('');
+ return `<g role="button" tabindex="0" data-id="${i}" aria-label="${esc(at(i))}${risk(i)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFan(${i},true)}" onfocus="if(!inFanScreen()||this.matches(':focus-visible'))reveal(${i})"><title>${esc(at(i))} · ${i}${risk(i)}</title><path d="${path}" fill="${colors[branch(i)]}" stroke="#283331" stroke-width="${risk(i)?1.8:.85}" vector-effect="non-scaling-stroke" ${risk(i)?'stroke-dasharray="5 3"':''}/><g transform="translate(${pt})rotate(${rot})">${label(false)}${label(true)}${infoLabels(i,arc)}</g></g>`}).join('');
  $('fan').innerHTML='<g id="fanLayer">'+under+body+(familyMode&&root===1?marks:`<g role="button" tabindex="0" data-id="${root}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFan(${root})}">${root===1?`<path d="M-92 0 A92 92 0 0 1 92 0${roundFan?' A92 92 0 0 1 -92 0':''}Z" fill="#182b32"/>${marks}`:`<path d="M-92 0 A92 92 0 0 1 92 0Z" fill="#182b32"/><text x="0" y="-32" text-anchor="middle" style="font:italic ${Math.min(22,137/lengthOf(surname(root).split(' ')[0]))}px Georgia;fill:white">${esc(surname(root).split(' ')[0])}</text><text x="0" y="-10" text-anchor="middle" style="font:${Math.min(16,150/lengthOf(surname(root).split(' ').slice(1).join(' ')))}px Arial;fill:white">${esc(surname(root).split(' ').slice(1).join(' ')||'n° '+root)}</text>`}</g>`)+'</g>';
  const count=fanCells.length+(root>1?1:familyMode?quarters.length:0);
  $('legend').innerHTML=(count?`<span>${count} fiche${count>1?'s':''} visible${count>1?'s':''}</span>${fanCells.some(c=>risk(c.i))?'<span class="dash">Lien à vérifier</span>':''}`:'<span class="note">Aucune fiche publique · Choisissez une autre branche pour comparer.</span>')+(root===1&&quarters.length<4&&quarters.includes(7)&&!roots.length&&D[15]?button('Calmin',`openBranch('Calmin',true)`):'')+(D[root>>1]?button('← '+esc(surname(root>>1)),`jump(${root>>1})`):'');
  gesture($('plot'),(dx,dy)=>{fanView.x+=dx;fanView.y+=dy;scheduleDraw()},fz,(x,y)=>{let hit=document.elementFromPoint(x+$('plot').getBoundingClientRect().left,y+$('plot').getBoundingClientRect().top)?.closest('[data-id]');if(hit)selectFan(+hit.dataset.id)});while(selected!==root&&!(familyMode&&root===1&&quarters.includes(selected))&&!fanCells.some(c=>c.i===selected))selected=selected<16?root:selected>>1;paintFan();selectFan(selected,false)}
 function paintFan(){let p=$('plot');if(!p||mode!=='fan')return;let {width:w,height:h}=p.getBoundingClientRect(),v=fanView,up=inFanScreen()&&!roundFan&&h>w,fw=up?fanH:fanW,fh=up?fanW:fanH,s=Math.min((w-10)/fw,(h-10)/fh)*v.z;
- orientFan(up);v.up=up;v.s=s;
+ orientFan(up);scaleBio(s);v.up=up;v.s=s;
  v.x=Math.max(-fw*s*.5-w*.33,Math.min(fw*s*.5+w*.33,v.x));v.y=Math.max(-fh*s*.5-h*.33,Math.min(fh*s*.5+h*.33,v.y));
  $('fan').setAttribute('viewBox',`${(up?-fanCenter:0)-(w/2+v.x)/s} ${(up?0:fanCenter)-(h/2+v.y)/s} ${w/s} ${h/s}`);
  $('fan').classList.toggle('detail',v.z>=1.55);$('zoomval').textContent=inFanScreen()&&v.z>1?'Tout voir':v.z.toFixed(1)+'×'}
 function fz(k,x,y){let p=$('plot'),v=fanView,z=Math.min(180,Math.max(1,v.z*k));if(x==null){x=p.clientWidth/2;y=p.clientHeight/2}v.x=(v.x+p.clientWidth/2-x)*z/v.z+x-p.clientWidth/2;v.y=(v.y+p.clientHeight/2-y)*z/v.z+y-p.clientHeight/2;v.z=z;if(z===1)v.x=v.y=0;paintFan()}
 function reveal(i){let e=$('fan').querySelector(`[data-id="${i}"]`);if(!e)return;let a=e.getBoundingClientRect(),b=$('plot').getBoundingClientRect();if(a.left<b.left||a.right>b.right||a.top<b.top||a.bottom>b.bottom){fanView.x+=(b.left+b.right-a.left-a.right)/2;fanView.y+=(b.top+b.bottom-a.top-a.bottom)/2;paintFan()}}
-function selectFan(i,focus=true){selected=i;if(inFanScreen()){updateScreenChoice();preserveFanCenter()}document.querySelectorAll('#fan .picked').forEach(e=>e.classList.remove('picked'));let g=$('fan').querySelector(`[data-id="${i}"]`);if(g&&i>1)g.classList.add('picked');if(i===1){if(focus){fan();return}indexPanel()}else profile(i);if(focus&&i!==1){$('legend').innerHTML=`<button class="row" onclick="jump(${i})">${esc(at(i))}${risk(i)} <span>Centrer</span></button>`;if(g&&i!==root&&i>=8){let t=g.querySelector('text.full'),size=parseFloat(t.style.fontSize)*fanView.s;if(size<12){let a=g.querySelector('text.'+(fanView.z>=1.55?'full':'short')).getBoundingClientRect(),b=$('plot').getBoundingClientRect();fanView.x+=(b.left+b.right-a.left-a.right)/2;fanView.y+=(b.top+b.bottom-a.top-a.bottom)/2;fz(Math.max(1.6,16/size))}}}}
+function selectFan(i,focus=true){selected=i;if(inFanScreen()){updateScreenChoice();preserveFanCenter()}document.querySelectorAll('#fan .picked').forEach(e=>e.classList.remove('picked'));let g=$('fan').querySelector(`[data-id="${i}"]`);if(g&&i>1)g.classList.add('picked');if(i===1){if(focus){fan();return}indexPanel()}else profile(i);if(focus&&i!==1){$('legend').innerHTML=`<button class="row" onclick="jump(${i})">${esc(at(i))}${risk(i)} <span>Centrer</span></button>`;if(g&&i!==root&&i>=8){let t=g.querySelector('text.full'),size=parseFloat(t.style.fontSize)*fanView.s;if(size<12){let a=(inFanScreen()&&g.querySelector('.showBio')||g.querySelector('text.'+(fanView.z>=1.55?'full':'short'))).getBoundingClientRect(),b=$('plot').getBoundingClientRect();fanView.x+=(b.left+b.right-a.left-a.right)/2;fanView.y+=(b.top+b.bottom-a.top-a.bottom)/2;fz(Math.max(1.6,16/size))}if(inFanScreen())reveal(i)}}}
 function jump(i){if(i===1||!D[i]){home();return}if(!quarters.includes(branch(i)))quarters=[branch(i)];savedDepth=0;selected=root=i;fan();window.scrollTo(0,0)}
 function home(){showQuarters([...B])}
 function openBranch(name,compact=false){
@@ -612,12 +623,85 @@ function lesson(n=0){stop();mode='quiz';lessonNo=Math.max(0,Math.floor(n)||0);he
 const pageRoot=document.documentElement;
 const inFanScreen=()=>pageRoot.classList.contains('fanScreen');
 let ownScreen=false,restoreScroll=0;
-function screenControls(){return `<button id="openFan" onclick="enterFanScreen()" aria-label="Plein écran" class="primary"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg>Plein écran</button><button id="closeFan" onclick="leaveFanScreen()" aria-label="Quitter le plein écran">× Fermer</button><div id="screenChoice"><button id="screenName" onclick="showFanProfile()"></button><button id="screenRoot" onclick="jump(selected)">Centrer</button></div>`}
+function screenControls(){return `<button id="openFan" onclick="enterFanScreen()" aria-label="Plein écran" class="primary"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg>Plein écran</button><button id="closeFan" onclick="leaveFanScreen()" aria-label="Quitter le plein écran">× Fermer</button><span id="screenHint">Touchez un nom pour voir les détails</span><div id="screenChoice"><div class="factHead"><button id="screenName" onclick="showFanProfile()"></button><button id="screenRoot" onclick="jump(selected)">Centrer</button><button id="dismissFacts" aria-label="Masquer les détails" onclick="dismissFacts()">×</button></div><div id="screenFacts" role="region" tabindex="0" aria-label="Repères biographiques" aria-live="polite"></div></div>`}
+// Reading layer only. Keep the profile wording when an event cannot be typed.
+const bioCache=new Map();
+function fanBio(i){
+ if(bioCache.has(i))return bioCache.get(i);
+ const p=D[i],[raw,other,locality]=p.info,rows=[],places=[...(p.places||[])];
+ const text=raw.replace(/\s*–\s*/g,' · '),[first,second='']=text.split(' · ');
+ const date=t=>/^((?:vers |v\. )?(?:\d{1,2}(?:er)? )?(?:(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) ?)?\d{4})(?:$| \?| probable| à vérifier| \()/i.test(t)&&!/^m\. |^cité|^vivant|^mariage/i.test(t);
+ const birthText=first.replace(/^(?:Née? (?:le|en) |Naissance : )/i,''),deathText=(second||first).replace(/^(?:†\s*|Décès : |Décédée? le |Morte? le )/i,'');
+ let birth='',death='',notes=[];
+ if((second||stamp(birthText)||/^(Née? (?:le|en) |Naissance : |Vers |\d+ .+ \d{4} \()/i.test(first))&&date(birthText)&&!/^avant|^mort|^déc/i.test(first))birth=birthText;
+ if((second&&date(deathText)&&i!==186)||/^(?:†|décès|décédé|mort)/i.test(second||first)||second.startsWith('avant '))death=deathText;
+ if(i===77&&first.endsWith('selon son mariage'))birth=first;
+ if(i===186){birth='';death='';notes.push(raw)}
+ if(i===172&&born(i))birth=printDay(born(i));
+ if(first&&i!==186&&!birth&&(!death||second))notes.push(first);
+ if(second&&!death&&i!==186)notes.push(second);
+ // Only expand a date if a dated entry for this individual says so.
+ const evidence=(phrase)=>E.some(e=>e.i===i&&e.text.includes(phrase));
+ if(i===74&&evidence('meurt le 31 mars 1879'))death='31 mars 1879';
+ if(i===75&&evidence('meurt à Nice le 11 octobre 1908'))death='11 octobre 1908';
+ if(i===145&&p.facts.some(f=>f.preuve.includes('Décès le 12 octobre 1854')))death='12 octobre 1854';
+ if(i===180&&evidence('Né le 18 juin 1807 à Waldolwisheim'))birth='18 juin 1807 (acte)';
+ if(i===180&&evidence('Mort à Waldolwisheim le 5 décembre 1860'))death='5 décembre 1860 (acte)';
+ const linked=type=>{
+  const towns=new Set((p.events||[]).filter(e=>e.type===type).map(e=>e.place));
+  for(const e of E){if(e.i!==i)continue;const tag=e.label.split(' · ').at(-1);
+   if(type==='naissance'?/^Naissance(?: et baptême| selon l’acte de décès)?$/.test(tag):/^Décès(?: selon la marge| à la villa .+)?$/.test(tag))towns.add(e.p);
+  }
+  if(i===75&&type==='naissance')towns.clear();
+  if(type==='naissance'&&[30,31].includes(i))towns.add(i===30?'Saint-Léon':'Thionne');
+  if(type==='décès'&&i===18)towns.add('Tahoua (selon le récit familial)');
+  return [...towns]
+ };
+ const b=linked('naissance'),d=linked('décès');
+ const add=(k,v)=>{if(v)rows.push([k,v])};
+ add('Naissance',[birth,...b].filter(Boolean).join(' · '));
+ add('Décès',[death,...d].filter(Boolean).join(' · '));
+ const work=other.split(/ \/ | · /).filter(t=>/^(?:Administration en |Institutrice|Chef d’entretien|Sténo-dactylo|Attaché |Commis |Sans profession|Journalier|Journalière|Ménag|Bûcheron|Polisseuse|Employé |Clerc |Berger|Bergère|Cocher|Couturière|Scieur |Ajusteur|Tailleu|Brigadier|Contremaître|Négociant|Ouvrier|Fabricant|Faiseur|Domestique|Débitant|Tisserand|Cabaret|Meunier|Fileuse|Couvreur|Manœuvre|Maçon|Chef d’usine|Cultivat|Manouvri|Charpentier|Charron|Fermier|Hofbeamte|Régisseur|Échevin|Cordonnier|(?:Grand )?[Ll]aboureur|Gardien de la paix|Métayer|Carrier|Lingère)/i.test(t));
+ const role=([36,38,190,178].includes(i)&&work.length?work.join(' / '):datedRoles[i]||work.join(' / '));
+ add('Métier',role);
+ const all=[...new Set([...b,...d])],extra=places.filter(t=>!all.includes(t)&&!(i===18&&t==='Tahoua'));
+ const mentions=locality&&!all.some(t=>norm(locality).includes(norm(t)))? [locality,...extra.filter(t=>!norm(locality).includes(norm(t.split(',')[0])))]:extra;
+ if(i===75){const j=mentions.indexOf('Cuneo');if(j>=0)mentions.splice(j,1);mentions.push('Cuneo ?')}
+ add(all.length?'Autres lieux':'Lieux',mentions.join(' · '));
+ if(notes.length)add('Repères',notes.join(' · '));
+ const shortYear=v=>{const y=v.match(/\b\d{4}\b/g);if(!y||y.length!==1||/entre|signalé|acte de|rapporté|selon (?!l’arbre)/i.test(v))return '';return (/avant/i.test(v)?'av. ':/vers|^v\./i.test(v)?'v. ':'')+y[0]+(/\?|probable|vérifier|selon l’arbre/.test(v)||raw.includes('selon l’arbre')?' ?':'')};
+ const x=shortYear(birth),y=shortYear(death),years=x&&y?x+'–'+y:x?'N. '+x:y?'† '+y:'';
+ const towns=[...new Set([...b,...d,...extra])],place=towns.length===1&&i!==75?towns[0]:'';
+ const brief=role&&!/index|\?|sans profession|selon|dit |posthume/i.test(role)?role.split(/ \(| en \d| \/ |, puis /)[0]:'';
+ const precise=stamp(birth)&&stamp(death)?['N. '+birth,b.length===1?b[0]:'','† '+death,d.length===1?d[0]:'',brief,...(!b.length&&!d.length&&extra.length<=2?extra:[])]:[];
+ const rec={rows,years,place,brief,precise,route:b.length===1&&d.length===1&&b[0]!==d[0]?[b[0],d[0]]:[]};bioCache.set(i,rec);return rec
+}
+function infoLabels(i,arc){
+ const {years,place,brief,route,precise}=fanBio(i);if(!years&&!place&&!brief)return '';
+ const options=[],name=surname(i);
+ for(const extra of [[years],[years,brief,place,...route],precise]){
+  const lines=extra.filter(Boolean);if(!lines.length||options.length&&lines.length===1)continue;
+  const a=linesFor(extra===precise?at(i):name,122,arc,21),h=a.rows.length*1.12+lines.length;
+  const size=Math.min(a.size,arc/(h+.16),...lines.map(t=>121/(.88*lengthOf(t))));if(size<3)continue;
+  const rows=[...a.rows,...lines];let cursor=-h/2;
+  const content=rows.map((t,k)=>{const small=k>=a.rows.length;cursor+=small?1:1.12;return `<tspan x="0" y="${(cursor-.24)*size}" style="font-size:${size*(small?.88:1)}px;font-weight:${small&&t!==years?400:700}">${esc(t)}</tspan>`}).join('');
+  options.push(`<text text-anchor="middle" class="bioLabel" data-pt="${size*.88}" data-rich="${extra===precise?1:0}">${content}</text>`);
+ }
+ return options.join('')
+}
+function scaleBio(s){const svg=$('fan');if(!inFanScreen()||svg.bioScale===s)return;svg.bioScale=s;
+ if(!svg.labelSets)svg.labelSets=[...svg.querySelectorAll('g[data-id]>g')].map(g=>[g,[...g.querySelectorAll('.bioLabel')].reverse()]).filter(a=>a[1].length);
+ for(const [g,labels]of svg.labelSets){const active=labels.find(t=>Number(t.dataset.pt)*s>=(t.dataset.rich==='1'?13:10.3));g.classList.toggle('hasBio',!!active);for(const t of labels)t.classList.toggle('showBio',t===active)}
+}
+function dismissFacts(){ $('screenChoice').hidden=true;$('screenHint').hidden=false;preserveFanCenter();$('plot').focus({preventScroll:true}) }
 function updateScreenChoice(){
  if(!inFanScreen()||!$('screenChoice'))return;
  const visible=selected>1&&!!D[selected];
- $('screenChoice').hidden=!visible;
- if(visible){$('screenName').innerHTML=`<span>${esc(at(selected))}${risk(selected)}</span> Fiche ›`;$('screenRoot').hidden=selected===root}
+ $('screenChoice').hidden=!visible;$('screenHint').hidden=visible;
+ if(!visible)return;
+ const {rows}=fanBio(selected);
+ $('screenChoice').classList.toggle('longName',at(selected).length>39);$('screenName').innerHTML=`<span>${esc(at(selected))}</span><b>Fiche ›</b>`;$('screenRoot').hidden=selected===root;
+ $('screenFacts').innerHTML=(risk(selected)?'<strong>Lien à vérifier</strong> ':'')+(noSource(selected)?'<small>Sans source liée</small>':'')+(rows.length?rows.map(([k,v])=>`<div data-fact="${k}"><b>${k}</b><span>${esc(v)}</span></div>`).join(''):'<div>Dates, lieux et métier non renseignés.</div>');$('screenFacts').scrollTop=0;
 }
 function preserveFanCenter(){
  if(!$('plot')||mode!=='fan')return;
@@ -670,5 +754,4 @@ function orientFan(up){
   const box=el.getBBox();if(up)el.setAttribute('transform',`rotate(-90 ${box.x+box.width/2} ${box.y+box.height/2})`);else el.removeAttribute('transform');
  }
 }
-
 const familyMode=false;openAtlas();</script></html>
