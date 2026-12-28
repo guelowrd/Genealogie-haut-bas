@@ -1,0 +1,9 @@
+*
+!.gitignore
+!atlas.template.html
+!README.md
+!build.py
+!pages.py
+!docs/
+!docs/index.html
+!docs/.nojekyll
