@@ -566,7 +566,7 @@ html:not(.fanScreen) .press[data-scene=fan] #tools .scale>span{display:none}
 @media(min-width:540px) and (max-width:739px) and (max-height:520px){#halte:not([hidden]){grid-template-columns: minmax(0,1fr) minmax(255px,1.12fr);column-gap:3vw;padding-inline:3vw}#halte .invitation{padding:5px 0}#halte .invitation h2{margin:4px 0 8px}#halte .estampe{margin:0}}
 @container (max-width:285px){#halte .arbreAccueil>a:nth-of-type(-n+4){overflow-wrap:normal;line-height:1.13}}
 .press #fan [data-quick]{cursor:pointer;pointer-events:all;outline:none}
-.press #fan [data-quick]:is(:hover,:focus-visible) rect{fill:#fff2;stroke:#fff4ce;stroke-width:3}
+.press #fan [data-quick]:is(:hover,:focus-visible) :is(rect,path[fill="transparent"]){fill:#fff2;stroke:#fff4ce;stroke-width:3}
 .branchHint{font:500 13px/1.35 var(--sans);text-align:center;color:#4f372d;margin:3px auto 4px;max-width:42ch;text-wrap:balance}
 .fanScreen .branchHint{display:none}
 </style><div class="invitation"><h2>D’où venons-nous ?</h2>
@@ -679,7 +679,7 @@ function fan(reset=true){stop();mode='fan';scope=0;if(reset)fanView={z:1,x:0,y:0
  $('fan').innerHTML='<g id="fanLayer">'+under+body+(familyMode&&root===1?marks:`<g role="button" tabindex="0" data-id="${root}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();activateInk(${root})}">${root===1?`<path d="M-92 0 A92 92 0 0 1 92 0${roundFan?' A92 92 0 0 1 -92 0':''}Z" fill="#182b32"/>${marks}`:`<path d="M-92 0 A92 92 0 0 1 92 0Z" fill="#182b32"/><text x="0" y="-32" text-anchor="middle" style="font:italic ${Math.min(22,137/lengthOf(surname(root).split(' ')[0]))}px Georgia;fill:white">${esc(surname(root).split(' ')[0])}</text><text x="0" y="-10" text-anchor="middle" style="font:${Math.min(16,150/lengthOf(surname(root).split(' ').slice(1).join(' ')))}px Arial;fill:white">${esc(surname(root).split(' ').slice(1).join(' ')||'n° '+root)}</text>`}</g>`)+'</g>';
  const count=fanCells.length+(root>1?1:familyMode?quarters.length:0);
  $('legend').innerHTML=(count?`<span>${count} fiche${count>1?'s':''} visible${count>1?'s':''}</span>${fanCells.some(c=>risk(c.i))?'<span class="dash">Lien à vérifier</span>':''}`:'<span class="note">Aucune fiche publique · Choisissez une autre branche pour comparer.</span>')+(root===1&&quarters.length<4&&quarters.includes(7)&&!roots.length&&D[15]?button('Calmin',`centreOn(15)`):'')+(D[root>>1]?button('← '+esc(surname(root>>1)),`jump(${root>>1})`):'');
- gesture($('plot'),(dx,dy)=>{fanView.x+=dx;fanView.y+=dy;scheduleDraw()},fz,(x,y)=>{let hit=document.elementFromPoint(x+$('plot').getBoundingClientRect().left,y+$('plot').getBoundingClientRect().top)?.closest('[data-quick],[data-id]');if(hit?.dataset.quick)trail.quick(hit.dataset.quick);else if(hit)activateInk(+hit.dataset.id)});while(selected!==root&&!(familyMode&&root===1&&quarters.includes(selected))&&!fanCells.some(c=>c.i===selected))selected=selected<16?root:selected>>1;engrave();if(roundFan)linkCompass($('fan').querySelector('[data-id="1"]'));paintFan();selectFan(selected,false)}
+ gesture($('plot'),(dx,dy)=>{fanView.x+=dx;fanView.y+=dy;scheduleDraw()},fz,(x,y)=>{let hit=document.elementFromPoint(x+$('plot').getBoundingClientRect().left,y+$('plot').getBoundingClientRect().top)?.closest('[data-quick],[data-id]');if(hit?.dataset.quick)trail.quick(hit.dataset.quick);else if(hit)activateInk(+hit.dataset.id)});while(selected!==root&&!(familyMode&&root===1&&quarters.includes(selected))&&!fanCells.some(c=>c.i===selected))selected=selected<16?root:selected>>1;engrave();if(root===1&&(roundFan||quarters.length===2))linkCompass($('fan').querySelector('[data-id="1"]'));paintFan();selectFan(selected,false)}
 function paintFan(){let p=$('plot');if(!p||mode!=='fan')return;let {width:w,height:h}=p.getBoundingClientRect(),v=fanView,up=inFanScreen()&&!roundFan&&h>w,fw=up?fanH:fanW,fh=up?fanW:fanH,s=Math.min((w-10)/fw,(h-10)/fh)*v.z;
  if(!inFanScreen()){s*=roundFan?.92:.94;if(root!==1&&!roundFan)s=Math.min(s,(h-6)/(fanBase*1.065+92)*v.z)}else s*=roundFan?.935:.967;orientFan(up);scaleBio(s);matchQuarterType();v.up=up;v.s=s;
  v.x=Math.max(-fw*s*.5-w*.33,Math.min(fw*s*.5+w*.33,v.x));v.y=Math.max(-fh*s*.5-h*.33,Math.min(fh*s*.5+h*.33,v.y));
@@ -1346,17 +1346,19 @@ function imprint(){let b=document.body;b.classList.add('press');b.classList.remo
 function activateInk(i){if(i>1&&i===root&&!inFanScreen()){location.hash='#fiche/'+i;return}selectFan(i)}
 function linkCompass(middle){
  if(!middle||familyMode)return;
- middle.removeAttribute('tabindex');middle.removeAttribute('onkeydown');middle.setAttribute('role','group');middle.setAttribute('aria-label','Afficher une ou deux branches');
- const buttons=[[4,-47,-37],[5,47,-37],[6,47,37],[7,-47,37],['4-5',0,-43],['6-7',0,43]];
+ const half=quarters.length===2;
+ middle.removeAttribute('tabindex');middle.removeAttribute('onkeydown');middle.setAttribute('role','group');middle.setAttribute('aria-label',half?'Choisir une branche':'Afficher une ou deux branches');
+ const buttons=half?quarters.map((q,j)=>[q,j?39:-39,-39]):[[4,-47,-37],[5,47,-37],[6,47,37],[7,-47,37],['4-5',0,-43],['6-7',0,43]];
  for(const [key,x,y]of buttons){
   const pair=x===0,title='Afficher '+String(key).split('-').map(q=>names[q-4]).join(' et ');
   const w=pair?42:52,hh=pair?67:64;
-  if(!pair){const t=middle.querySelectorAll(':scope > text')[key-4];t.setAttribute('x',x);t.setAttribute('y',y+12);t.setAttribute('aria-hidden','true')}
-  middle.insertAdjacentHTML('beforeend',`<g data-quick="${key}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${pair?`<path d="M0 ${y-22}v44" stroke="#ffe0ac" stroke-width="6" stroke-linecap="round"/>`:''}<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="9" fill="transparent"/></g>`)
+  if(!pair){const t=middle.querySelectorAll(':scope > text')[half?quarters.indexOf(key):key-4];t.setAttribute('x',x);t.setAttribute('y',y+12);t.setAttribute('aria-hidden','true')}
+  const area=half?`<path d="M0 0H${x<0?-92:92} A92 92 0 0 ${x<0?1:0} 0 -92Z" fill="transparent"/>`:`<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="9" fill="transparent"/>`;
+  middle.insertAdjacentHTML('beforeend',`<g data-quick="${key}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${pair?`<path d="M0 ${y-22}v44" stroke="#ffe0ac" stroke-width="6" stroke-linecap="round"/>`:''}${area}</g>`)
  }
  middle.onkeydown=e=>{const key=e.target.dataset.quick;if(key&&['Enter',' '].includes(e.key)){e.preventDefault();trail.quick(key);$('plot').focus({preventScroll:true})}};
  middle.addEventListener('click',e=>{const k=e.target.closest('[data-quick]')?.dataset.quick;if(k&&e.detail===0)trail.quick(k)});
- $('legend').insertAdjacentHTML('beforebegin','<div class="branchHint">Au centre : une lettre pour une branche, le trait pour les deux.</div>');
+ $('legend').insertAdjacentHTML('beforebegin',`<div class="branchHint">${half?'Touchez une initiale au centre pour afficher sa branche seule.':'Au centre : une lettre pour une branche, le trait pour les deux.'}</div>`);
 }
 function engrave(){const svg=$('fan'),R=fanBase-6;const n=roundFan?144:72;let ticks='';for(let j=0;j<=n;j++){let a=j*180/72;ticks+=`<path transform="rotate(${a})" d="M-${R*1.012} 0H-${R*(j%12?j%4?1.038:1.053:1.07)}"/>`}
  $('fanLayer').insertAdjacentHTML('afterbegin',`<g class="ringTicks" aria-hidden="true" stroke="#39251a" stroke-width="${R*.0033}" fill="none">${ticks}</g>`);
@@ -1488,7 +1490,7 @@ const trail=(()=>{
  function closePiece(e){if(!active?.piece||!e.isTrusted)return;e.preventDefault();e.stopImmediatePropagation();if(!back())$('loupe').close()}
  $('retourPiece')?.addEventListener('click',closePiece,true);
  $('loupe')?.addEventListener('cancel',closePiece);
- return {start,fallback,quick(key){if(!roundFan||!active||restoring)return;const prior=snapshot();showQuarters(key.split('-').map(Number));push('#branches/'+key,prior)},close(){if(!active?.search||!back())hideSearch()}};
+ return {start,fallback,quick(key){if(!active||restoring||root!==1||(!roundFan&&(quarters.length!==2||!quarters.includes(+key))))return;const prior=snapshot();showQuarters(key.split('-').map(Number));push('#branches/'+key,prior)},close(){if(!active?.search||!back())hideSearch()}};
 })();
 
 openAtlas();trail.start();
