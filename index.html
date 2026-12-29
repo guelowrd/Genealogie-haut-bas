@@ -523,7 +523,7 @@ function fan(reset=true){stop();mode='fan';scope=0;if(reset)fanView={z:1,x:0,y:0
   }else marks+=`<text text-anchor="middle" x="${mx}" y="${my+12}" style="fill:white;font-size:36px">${letter(q)}</text>`;
   if(q===6&&!roots.length&&!D[13]&&D[12]){
    const edge=r0+band,pm=(mid+b)/2,pt=xy((r0+edge)/2,pm),rot=pm*180/Math.PI-(pm>Math.PI/2&&pm<1.5*Math.PI?180:0);
-   under+=`<g data-line="13"><title>Konopka</title><path d="M${xy(r0,mid)} L${xy(edge,mid)} A${edge} ${edge} 0 0 1 ${xy(edge,b)} L${xy(r0,b)} A${r0} ${r0} 0 0 0 ${xy(r0,mid)}Z" fill="#f6cfb0" stroke="#39251a" vector-effect="non-scaling-stroke"/><g transform="translate(${pt})rotate(${rot})"><text text-anchor="middle"><tspan x="0">Konopka</tspan></text></g></g>`;
+   under+=`<g data-line="13"><title>Babcha Konopka</title><path d="M${xy(r0,mid)} L${xy(edge,mid)} A${edge} ${edge} 0 0 1 ${xy(edge,b)} L${xy(r0,b)} A${r0} ${r0} 0 0 0 ${xy(r0,mid)}Z" fill="#f6cfb0" stroke="#39251a" vector-effect="non-scaling-stroke"/><g transform="translate(${pt})rotate(${rot})"><text text-anchor="middle"><tspan x="0">Babcha </tspan><tspan x="0">Konopka</tspan></text></g></g>`;
    if(levels>1&&!D[24]){const [tx,ty]=xy((R+edge)/2,mid);under+=`<g transform="translate(${tx} ${ty})rotate(${mid*180/Math.PI-90-(mid>Math.PI?180:0)})"><text text-anchor="middle" y="${R*.02}" style="font:italic ${R*.076}px Georgia">Dąbrowa Górnicza</text></g>`}
    split({i:1,sub},a,mid);if(depth>=2)split({i:1,sub:[26,27].filter(i=>D[i]).map(i=>node(i,2))},mid,b);
   }else split({i:1,sub},a,b);
