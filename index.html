@@ -560,7 +560,7 @@ function lineKey(i){
 const noSource=i=>!D[i].facts.length&&!D[i].refs.length;
 let mode='fan',timer=null,scope=0;
 function stop(){clearInterval(timer);timer=null;if($('play'))$('play').textContent=seq.length===1?'Voir':'▶ Lire'}
-function header(){leaveCover();imprint();if(mode!=='fan'&&inFanScreen())leaveFanScreen(false);const refocus=$('tabs').contains(document.activeElement);$('tabs').setAttribute('aria-label','Vues');$('matches').textContent=''; $('hits').innerHTML='';$('q').value='';$('tabs').innerHTML=['Éventail','Carte',reader==='enfants'?'Quiz':'Récits','Vies','Frise'].map((t,k)=>button(t,['fan()','atlas()',reader==='enfants'?'lesson()':reader==='decouverte'?'discovery()':'stories()','stats()','chronos()'][k],({paths:'map',library:'stories',quiz:'stories'}[mode]||mode)===['fan','map','stories','stats','years'][k]?'active':'')).join('');const activeTab=$('tabs').querySelector('.active');activeTab.setAttribute('aria-current','page');if(refocus)activeTab.focus({preventScroll:true});
+function header(){delete $('panel').dataset.profile;leaveCover();imprint();if(mode!=='fan'&&inFanScreen())leaveFanScreen(false);const refocus=$('tabs').contains(document.activeElement);$('tabs').setAttribute('aria-label','Vues');$('matches').textContent=''; $('hits').innerHTML='';$('q').value='';$('tabs').innerHTML=['Éventail','Carte',reader==='enfants'?'Quiz':'Récits','Vies','Frise'].map((t,k)=>button(t,['fan()','atlas()',reader==='enfants'?'lesson()':reader==='decouverte'?'discovery()':'stories()','stats()','chronos()'][k],({paths:'map',library:'stories',quiz:'stories'}[mode]||mode)===['fan','map','stories','stats','years'][k]?'active':'')).join('');const activeTab=$('tabs').querySelector('.active');activeTab.setAttribute('aria-current','page');if(refocus)activeTab.focus({preventScroll:true});
  const onMap=mode==='map', active=onMap?(scope?[scope]:B):mode==='fan'&&root!==1?[branch(root)]:quarters;
  $('branches').innerHTML=mode==='stats'||mode==='stories'||mode==='quiz'?'':`<button id="everything" class="${active.length===4?'active':''}" onclick="${onMap?'atlas()':'home()'}">${onMap?'Tous les lieux':'Cercle complet'}</button>`+B.map((i,k)=>`<button data-branch="${i}" aria-pressed="${active.includes(i)}" style="background:${colors[i]}" onclick="${onMap?'atlas':'chooseQuarter'}(${i}${onMap?',0,'+records:''})"><i style="background:${colors[i]}">${letter(i)}</i> · ${names[i-4]}${familyMode?'<span>'+esc(at(i).split(' ')[0])+'</span>':''}</button>`).join('');if(B.length>1&&mode==='fan'&&root===1&&quarters.length===1)$('branches').querySelector('#everything').insertAdjacentHTML('afterend','<span class="compare">Comparer avec une autre branche</span>');if(audience!=='all'){
  if(B.length===2&&$('everything'))$('everything').textContent=onMap?'Tous les lieux':'Les deux branches';if(B.length===1)$('branches').innerHTML='';
@@ -598,7 +598,7 @@ function initPieces(){document.body.insertAdjacentHTML('beforeend',`<dialog id="
  el.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0){drag=[e.clientX+el.scrollLeft,e.clientY+el.scrollTop];el.setPointerCapture(e.pointerId)}};el.onpointermove=e=>{if(drag&&el.hasPointerCapture(e.pointerId)){el.scrollLeft=drag[0]-e.clientX;el.scrollTop=drag[1]-e.clientY}};el.onlostpointercapture=()=>drag=null;
  window.addEventListener('resize',()=>{if(d.open)zoomPiece(agrandissement)});window.addEventListener('hashchange',()=>{if(d.open)d.close()})}
 initPieces();
-function profile(i){let v=D[i];$('panel').innerHTML=`<div class="profileLine">${lineKey(i)}<small>N° ${i} · ${i<8?'Cœur du quartier':'Génération '+(viewGeneration(i))}</small></div><h2>${esc(v.name)}</h2>`+dateLine(i)+kin(i)+($('portrait'+i)?'<div class="portrait">'+$('portrait'+i).innerHTML+'<small>Album familial · Portrait non daté</small></div>':'')+(v.nameNote?`<p class="note">${esc(v.nameNote)}</p>`:'')+(v.gol||[24,25,48,49,50,51].includes(+i)?'':v.risk.length?`<p class="warn">Liens à vérifier : ${v.risk.map(j=>D[j]?esc(at(j))+' ('+j+')':'rattachement en amont').join(', ')}</p>`:'')+(v.geoNote?`<p class="${v.gol||[24,25,48,49,50,51].includes(+i)?'warn':'note'}">${esc(v.geoNote)}</p>`:'')+v.info.filter((t,k)=>t&&(k>0||!withYear(t))&&!(k===1&&dateRows(i).some(r=>r[0]==='Mention'))).map(t=>`<p>${t===v.info[1]?metiers(t):esc(t)}</p>`).join('')+`<div class="flex">${i!==root||mode!=='fan'?button('Centrer',`jump(${i})`,'primary'):''}${v.places.length?button('Sur la carte',`atlas(0,${i})`):''}${routes(branch(i)).has(i)?button('Parcours',`journeys(${branch(i)},${i})`):''}</div>`+albumFiche(i)+dossier(i)+`<h3>${i===12?'Parents possibles':'Parents'}</h3>`+[2*i,2*i+1].map((j,k)=>D[j]?row(j,k?'Mère':'Père'):`<p class="note">${k?'Mère':'Père'} à identifier</p>`).join('')+(D[i>>1]?row(i>>1,'Vers la racine'):'')+listBooks(books.filter(k=>E[k].i===i))+v.places.map(p=>button(esc(p)+' ↗',`atlas(0,${i});showPlace(${loc.indexOf(p)})`,'row')).join('');$('panel').scrollTop=0;illuminate(i)}
+function profile(i){$('panel').dataset.profile=i;let v=D[i];$('panel').innerHTML=`<div class="profileLine">${lineKey(i)}<small>N° ${i} · ${i<8?'Cœur du quartier':'Génération '+(viewGeneration(i))}</small></div><h2>${esc(v.name)}</h2>`+dateLine(i)+kin(i)+($('portrait'+i)?'<div class="portrait">'+$('portrait'+i).innerHTML+'<small>Album familial · Portrait non daté</small></div>':'')+(v.nameNote?`<p class="note">${esc(v.nameNote)}</p>`:'')+(v.gol||[24,25,48,49,50,51].includes(+i)?'':v.risk.length?`<p class="warn">Liens à vérifier : ${v.risk.map(j=>D[j]?esc(at(j))+' ('+j+')':'rattachement en amont').join(', ')}</p>`:'')+(v.geoNote?`<p class="${v.gol||[24,25,48,49,50,51].includes(+i)?'warn':'note'}">${esc(v.geoNote)}</p>`:'')+v.info.filter((t,k)=>t&&(k>0||!withYear(t))&&!(k===1&&dateRows(i).some(r=>r[0]==='Mention'))).map(t=>`<p>${t===v.info[1]?metiers(t):esc(t)}</p>`).join('')+`<div class="flex">${i!==root||mode!=='fan'?button('Centrer',`jump(${i})`,'primary'):''}${v.places.length?button('Sur la carte',`atlas(0,${i})`):''}${routes(branch(i)).has(i)?button('Parcours',`journeys(${branch(i)},${i})`):''}</div>`+albumFiche(i)+dossier(i)+`<h3>${i===12?'Parents possibles':'Parents'}</h3>`+[2*i,2*i+1].map((j,k)=>D[j]?row(j,k?'Mère':'Père'):`<p class="note">${k?'Mère':'Père'} à identifier</p>`).join('')+(D[i>>1]?row(i>>1,'Vers la racine'):'')+listBooks(books.filter(k=>E[k].i===i))+v.places.map(p=>button(esc(p)+' ↗',`atlas(0,${i});showPlace(${loc.indexOf(p)})`,'row')).join('');$('panel').scrollTop=0;illuminate(i)}
 function stories(){if(audience!=='all'||!books.length)return discovery();stop();mode='stories';header();$('tools').innerHTML=button('Archives','archives()')+button('Au hasard',`story(books[Math.floor(Math.random()*books.length)])`,'primary');$('work').innerHTML='<h2>Récits de famille</h2>'+album()+listBooks();$('panel').innerHTML='<h2>Sources</h2><p>À vérifier : les index des recensements de l’Allier et les voyages de Marc rapportés par Mark Warner.</p>'}
 function coverage(scopeB=B){const scopeIds=ids.filter(i=>scopeB.includes(branch(i)));stop();mode='stats';header();$('tools').innerHTML='';let rows='';for(let n=0;n<18;n++){let slots=roots.length?roots.length*2**n:2**(n+1),numbers=scopeB.map(i=>scopeIds.filter(j=>branch(j)===i&&viewGeneration(j)===(roots.length?n:n+1)));let a=numbers.flat();rows+=`<tr><th scope="row">${roots.length?n:n+1}</th>${numbers.map(v=>`<td>${v.length} / ${slots}</td>`).join('')}<td>${a.filter(i=>risk(i)).length}</td><td>${a.filter(i=>D[i].places.length).length} / ${scopeB.length*slots}</td></tr>`}$('work').innerHTML=`<h2>Bilan par génération</h2><div class="branchLegend">${scopeB.map(i=>`<span>${letter(i)} · ${esc(names[i-4])}</span>`).join('')}</div>${familyMode?'<p>Les quatre personnes du centre figurent dans le total, hors des générations d’ascendants.</p>':''}<div class="sheet" tabindex="0" role="region" aria-label="Fiches par génération"><table><thead><tr><th scope="col">Gén.</th>${scopeB.map(i=>`<th scope="col" aria-label="${names[i-4]}" style="background:${colors[i]}">${letter(i)}</th>`).join('')}<th>Lien à vérifier</th><th>Avec lieu</th></tr></thead><tbody>${rows}</tbody></table></div>`;$('panel').innerHTML=`<h2>${scopeIds.length} fiches</h2><p>${scopeIds.filter(i=>D[i].places.length).length} sur la carte, dont ${scopeIds.filter(i=>D[i].places.length&&noSource(i)).length} sans source liée. ${scopeIds.filter(i=>D[i].info[2]&&!D[i].places.length).length} indiquent seulement un pays ou un lieu ambigu. ${scopeIds.filter(i=>!D[i].info[2]&&!D[i].places.length).length} n’ont ni lieu renseigné ni point. </p><p>Une personne peut occuper plusieurs places. Un lien incertain affecte aussi les générations qui en dépendent.</p>`+scopeB.map(i=>button(letter(i)+' · '+names[i-4],`showQuarters([${i}])`,'row')).join('')}
 window.addEventListener('resize',()=>{if(mode==='fan'&&$('fan'))preserveFanCenter();if(mode==='map')paintMap()});
@@ -658,13 +658,6 @@ function currentHash(){
  const h=e?.title?storyHash(e):chosen<0?'#carte':'#'+encodeURIComponent(loc[chosen]);
  return h+(args.toString()?'?'+args:'');
 }
-function syncView(e){if(e.target.closest('#halte,.retourFil,.findInk,.inkBack,.metier,#closeInk'))return;
- if(audience==='invalid'||e.target.closest('#sharing,#shareView,#openFan,#closeFan,#screenName')||familyMode||!e.isTrusted||!(e.target.closest('button,select,input[type=checkbox],#lifeYear')||e.target.id==='sea'))return;
- const h=currentHash();if(location.hash===h||(!location.hash&&h==='#eventail'))return;
- history.pushState(null,'',h);
-}
-window.addEventListener('click',syncView);window.addEventListener('change',syncView);
-window.addEventListener('hashchange',()=>{openAtlas();scrollTo(0,0)});
 function album(){
  const items=[[[15,14],'Du moka et un croquembouche','Sur la page du 5 septembre 1953, le menu manuscrit côtoie la photo de mariage de Bernadette et Raymond. Après les petits pois à la française, on lit « moka » puis « croquembouche ».','Album familial · Légende de la noce et menu. Portraits non datés.'],[[31,30],'Deux dates pour une photo de noces','L’album situe le mariage d’Odette Moutet et de Charles Calmin au 16 septembre 1933. L’arbre de Bernard Bel indique 1935. Un index de l’Allier recense un mariage Calmin–Moutet en 1933. Cette année paraît donc plus probable. Il reste à retrouver l’acte pour confirmer les prénoms, le jour et la commune.','Album familial · Portraits non datés. Allier Généalogie · VM2377115.']];
  return items.filter(([a])=>a.every(i=>D[i])).map(([a,title,body,credit])=>`<section class="album">${lineKey(a[0])}<h3>${title}</h3><div>${a.map(i=>`<button onclick="jump(${i});$('panel').scrollIntoView({block:'nearest'})">${$('portrait'+i).innerHTML}<span>${esc(at(i))} ↗</span></button>`).join('')}</div><p>${body}</p><p class="note">${credit}</p></section>`).join('')
@@ -688,7 +681,7 @@ function atlas(b=0,i=0,only=false){stop();mode='map';scope=b;who=i;records=only;
  gesture($('plot'),(x,y)=>{stop();view.x-=x/view.s;view.y+=y/view.s;scheduleDraw()},mz,(x,y)=>{let h=spots.find(a=>Math.hypot(a.x-x,a.y-y)<21);if(!h)return;stop();if(h.members.length===1)showPlace(h.members[0].j);else{resetMap();chosen=-1;$('pop').innerHTML='';fit(h.members);paintMap()}});resetMap()}
 function fit(a){if(!a.length)a=[{x:0,y:0},{x:120,y:60}];let p=$('plot'),xs=a.map(v=>v.x),ys=a.map(v=>v.y),x=Math.min(...xs),X=Math.max(...xs),y=Math.min(...ys),Y=Math.max(...ys);let s=Math.min(a.length===1?Math.min(65,p.clientWidth/9):4500,(p.clientWidth-95)/Math.max(.06,X-x),(p.clientHeight-85)/Math.max(.05,Y-y));view={base:view.base,x:(x+X)/2,y:(y+Y)/2,s:Math.max(1,s)}}
 function resetMap(){stop();glow=0;chosen=step=-1;$('pop').innerHTML='';$('loc').value='';timeline(allSteps);fit(places.length?places:pts);view.base=view.s;paintMap();placeIndex()}
-function placeIndex(){$('panel').innerHTML=`${who?lineKey(who):''}<small>${places.length} lieu${places.length===1?'':'x'} · ${seq.length} étape${seq.length===1?'':'s'}</small><h2>${who?esc(at(who))+risk(who):scope?names[scope-4]:'Lieux et récits'}</h2>`+(who?row(who,'Éventail'):'')+listBooks(books.filter(k=>seq.includes(k)))+(places.length?`<details><summary>Index des lieux (${places.length})</summary>`+places.map(t=>button(`${esc(t.p)}<span>${t.people.length} fiche${t.people.length>1?'s':''}</span>`,`showPlace(${t.j});scrollTo(0,0)`,'row')).join('')+'</details>':'');$('panel').scrollTop=0}
+function placeIndex(){delete $('panel').dataset.profile;$('panel').innerHTML=`${who?lineKey(who):''}<small>${places.length} lieu${places.length===1?'':'x'} · ${seq.length} étape${seq.length===1?'':'s'}</small><h2>${who?esc(at(who))+risk(who):scope?names[scope-4]:'Lieux et récits'}</h2>`+(who?row(who,'Éventail'):'')+listBooks(books.filter(k=>seq.includes(k)))+(places.length?`<details><summary>Index des lieux (${places.length})</summary>`+places.map(t=>button(`${esc(t.p)}<span>${t.people.length} fiche${t.people.length>1?'s':''}</span>`,`showPlace(${t.j});scrollTo(0,0)`,'row')).join('')+'</details>':'');$('panel').scrollTop=0}
 function mz(f,x,y){stop();let p=$('plot'),v=view,s=Math.max(1,Math.min(26000,v.s*f));if(x==null){x=p.clientWidth/2;y=p.clientHeight/2}v.x+=(x-p.clientWidth/2)*(1/v.s-1/s);v.y-=(y-p.clientHeight/2)*(1/v.s-1/s);v.s=s;scheduleDraw()}
 function paintMap(){if(mode!=='map')return;const el=$('sea'),w=el.clientWidth,h=el.clientHeight,q=Math.min(2,devicePixelRatio),c=el.getContext('2d'),s=view.s;if(el.width!==Math.round(w*q)||el.height!==Math.round(h*q)){el.width=Math.round(w*q);el.height=Math.round(h*q)}
  c.setTransform(q,0,0,q,0,0);c.clearRect(0,0,w,h);view.x=Math.max(-133,Math.min(77,view.x));view.y=Math.max(-78,Math.min(114,view.y));let X=x=>w/2+(x-view.x)*s,Y=y=>h/2-(y-view.y)*s;const ratio=s/(view.base||Math.min(w,h)/120);$('zoomval').textContent=ratio<.1?(ratio<.01?'<1%':Math.round(ratio*100)+'%'):ratio.toFixed(1)+'×';
@@ -724,7 +717,7 @@ function popup(title,html){
  $('pop').scrollTop=0;
 }
 function closePop(){stop();$('pop').innerHTML='';chosen=-1;$('loc').value='';timeline(allSteps);placeIndex();paintMap()}
-function showPlace(j){
+function showPlace(j){delete $('panel').dataset.profile;
  const t=places.find(t=>t.j===j);if(!t)return;
  stop();center(t,Math.min(220,$('plot').clientWidth/2));
  timeline(allSteps.filter(k=>E[k].p===t.p));
@@ -747,7 +740,7 @@ function showPlace(j){
 }
 function story(k,keep=false,person=0){if(!keep)atlas();stop();seek(seq.indexOf(k),person);window.scrollTo(0,0)}
 let storyPerson=0;
-function seek(n,person=0){if(n<0||n>=seq.length)return;step=n;let k=seq[n],e=E[k],focus=who||(participants(e).includes(person)?person:e.i),t=pts[loc.indexOf(e.p)];storyPerson=focus;$('slider').value=n;$('year').textContent=e.y;if(seq===allSteps)view.s=0;center(t,Math.min(65,$('plot').clientWidth/9));let body=`<small>${e.y} · ${esc(e.kind==='chronique'?'Selon Mark Warner':e.kind)}</small><p>${esc(e.text)}</p>${e.unpublished?'<span class="note">Acte non publié</span>':e.local?'':link(e.kind==='chronique'?'Lire la chronique':'Voir la source',e.url)}`;popup(e.p,`${lineKey(focus)}<b>${esc(e.title||surname(focus))}${risk(focus)}</b>`+body+button('← Ce lieu',`showPlace(${t.j})`,'row'));$('panel').innerHTML=`<div class="profileLine">${lineKey(focus)}<small>Étape ${n+1} / ${seq.length}</small></div><h2>${esc(e.p)}</h2><p><b>${esc(e.title||eventName(e,focus))}</b><br>${esc(at(focus))}${risk(focus)}</p>`+`<hr><div class="flex">${button('Sa fiche',`jump(${focus})`)}${routes(branch(focus)).has(focus)?button('Parcours',`journeys(${branch(focus)},${focus})`):''}${button('Ses étapes',`atlas(0,${focus});seek(0)`)}${button('Ce lieu',`showPlace(${t.j})`)}</div>`+listBooks(books.filter(j=>j!==k&&seq.includes(j)).slice(0,3));$('panel').scrollTop=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){glow=1;let u=setInterval(()=>{if(mode!=='map'||step!==n||chosen!==t.j||glow<=0){clearInterval(u);glow=0;return}glow=Math.max(0,glow-.125);paintMap()},85)}}
+function seek(n,person=0){delete $('panel').dataset.profile;if(n<0||n>=seq.length)return;step=n;let k=seq[n],e=E[k],focus=who||(participants(e).includes(person)?person:e.i),t=pts[loc.indexOf(e.p)];storyPerson=focus;$('slider').value=n;$('year').textContent=e.y;if(seq===allSteps)view.s=0;center(t,Math.min(65,$('plot').clientWidth/9));let body=`<small>${e.y} · ${esc(e.kind==='chronique'?'Selon Mark Warner':e.kind)}</small><p>${esc(e.text)}</p>${e.unpublished?'<span class="note">Acte non publié</span>':e.local?'':link(e.kind==='chronique'?'Lire la chronique':'Voir la source',e.url)}`;popup(e.p,`${lineKey(focus)}<b>${esc(e.title||surname(focus))}${risk(focus)}</b>`+body+button('← Ce lieu',`showPlace(${t.j})`,'row'));$('panel').innerHTML=`<div class="profileLine">${lineKey(focus)}<small>Étape ${n+1} / ${seq.length}</small></div><h2>${esc(e.p)}</h2><p><b>${esc(e.title||eventName(e,focus))}</b><br>${esc(at(focus))}${risk(focus)}</p>`+`<hr><div class="flex">${button('Sa fiche',`jump(${focus})`)}${routes(branch(focus)).has(focus)?button('Parcours',`journeys(${branch(focus)},${focus})`):''}${button('Ses étapes',`atlas(0,${focus});seek(0)`)}${button('Ce lieu',`showPlace(${t.j})`)}</div>`+listBooks(books.filter(j=>j!==k&&seq.includes(j)).slice(0,3));$('panel').scrollTop=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){glow=1;let u=setInterval(()=>{if(mode!=='map'||step!==n||chosen!==t.j||glow<=0){clearInterval(u);glow=0;return}glow=Math.max(0,glow-.125);paintMap()},85)}}
 function advance(d){if(!seq.length)return;stop();seek(step<0?(d>0?0:seq.length-1):(step+d+seq.length)%seq.length)}
 function playMap(){if(!seq.length)return;if(seq.length===1){seek(0);return}if(timer){stop();return}if(step<0||step===seq.length-1)seek(0);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{if(step>=seq.length-1){stop();return}seek(step+1)},5200)}
 // The public tree starts at a named quarter, never at an invented person.
@@ -1159,9 +1152,10 @@ const cameos={"31": "data:image/webp;base64,UklGRlIUAABXRUJQVlA4IEYUAAAwQgCdASpj
 const initials=i=>surname(i).split(/\s+/).filter((t,k,a)=>!k||k===a.length-1).map(t=>t[0]).join('').toUpperCase(), signet=i=>`<span class="sealPhoto" aria-hidden="true">${cameos[i]?`<img alt="" src="${cameos[i]}">`:esc(initials(i))}</span>`;
 const redStar='<svg aria-hidden="true" viewBox="0 0 40 40" class="redStar"><path fill="currentColor" d="M20 0L22 14L34 6L26 18L40 20L26 22L34 34L22 26L20 40L18 26L6 34L14 22L0 20L14 18L6 6L18 14Z"/></svg>';
 const sunLines=`<svg aria-hidden="true" class="corona" viewBox="-140 -146 280 292" stroke="currentColor" fill="none">${Array.from({length:120},(_,i)=>`<path transform="rotate(${i*3})" d="M0 -105V-${i%15?i%5?119:128:139}" stroke-width="${i%5?.73:1.05}"/>`).join('')}</svg>`;
-function closeInk(){document.body.classList.remove('searching');$('hits').innerHTML='';document.querySelector('.findInk').focus({preventScroll:true})}
+function closeInk(){trail.close()}
+function hideSearch(){document.body.classList.remove('searching');$('hits').innerHTML='';document.querySelector('.findInk').focus({preventScroll:true})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('searching'))closeInk()});
-function inkBack(){if(document.body.classList.contains('cardOnly')){centreOn(selected);history.replaceState(null,'',currentHash());return}if(mode==='fan'&&root!==1){showQuarters([branch(root)]);history.pushState(null,'',currentHash());scrollTo(0,0)}else if(mode!=='fan'){fan();history.pushState(null,'',currentHash());scrollTo(0,0)}else location.hash='#accueil'}
+function inkBack(){trail.fallback()}
 function centreOn(i){if(!D[i])return;depth=i===27?3:2;jump(i);if(fanCells.length){const target=fanCells.find(c=>c.n===2)||fanCells[0];selectFan(target.i,false)}scrollTo(0,0)}
 function showCard(i){jump(i);document.body.classList.add('cardOnly');scrollTo(0,0)}
 function imprint(){let b=document.body;b.classList.add('press');b.classList.remove('cardOnly','searching');b.dataset.scene=mode;b.classList.toggle('personal',mode==='fan'&&root>1);$('cartouche').replaceChildren();$('chapter').replaceChildren();const title={stories:'Récits',library:'Les archives',paths:'Les parcours',stats:'Vies',years:'La frise',map:'La carte'}[mode];
@@ -1201,5 +1195,101 @@ function illuminate(i){const p=$('panel'),v=D[i];const title=p.querySelector('h2
  p.scrollTop=0;
 }
 
-const familyMode=false;openAtlas();
+const familyMode=false;
+// Each visit gets a key. Only the key goes into browser history; queries stay in memory.
+const trail=(()=>{
+ const entries=new Map(), before=new WeakMap(), stamp=Date.now().toString(36)+':';
+ let active,serial=0,restoring=false,seaStart,sliderStart,revision=0;
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ const scrolling=['panel','work','hits','pop','screenFacts','branches','tabs','tools'];
+ const card=()=>document.body.classList.contains('cardOnly'), searching=()=>document.body.classList.contains('searching');
+ const strips=()=>[...document.querySelectorAll('main .strip,main .sheet')];
+ const triggers=()=>[...document.querySelectorAll('button[onclick^="lirePiece("]')];
+ const disclosures=()=>[...document.querySelectorAll('main details,#tools details')];
+ function snapshot(){
+  const state={mode,card:card(),quarters:quarters.slice(),root,selected,depth,savedDepth,position:[scrollX,scrollY],
+   nested:strips().map(el=>[el.scrollLeft,el.scrollTop]),opened:disclosures().map(d=>d.open),scroll:scrolling.map(id=>[$(id)?.scrollLeft||0,$(id)?.scrollTop||0]),
+   q:searching()?$('q').value:null};
+  if(mode==='fan')Object.assign(state,{fan:{...fanView},full:inFanScreen(),hide:$('screenChoice')?.hidden,restoreScroll});
+  if(mode==='map')state.map={scope,who,records,chosen,view:{...view},step,local:seq!==allSteps,storyPerson,person:+$('panel').dataset.profile||0};
+  if($('loupe')?.open)state.piece={trigger:triggers().indexOf(departPiece),numPiece,agrandissement,x:$('papier').scrollLeft,y:$('papier').scrollTop,note:$('cartel').scrollTop};
+  return state
+ }
+ function register(push,href,previous){
+  const id=stamp+(++serial);history[push?'pushState':'replaceState']({atlasVisit:id},'',href);
+  active={id,previous,href:location.href};entries.set(id,active);revision++;
+  if(entries.size>180)entries.delete(entries.keys().next().value);
+ }
+ function push(h,prior){active.saved=prior;register(true,h,active.id)}
+ function start(){register(false,location.href,null)}
+ function remember(e){
+  if(!active||restoring||!e.target.closest)return;
+  const el=e.target,hit=!!el.closest('#hits button');
+  if(!e.isTrusted&&!hit)return;
+  if(!el.closest('button,select,input[type=checkbox],#slider,#lifeYear,#sea'))return;
+  const state=el.id==='sea'&&seaStart||el.id==='slider'&&sliderStart||snapshot();
+  before.set(e,{state,id:active.id,hit,fullLink:!!el.closest('#screenName'),skip:!!el.closest('#halte,.retourFil,.findInk,.inkBack,.metier,#closeInk,#sharing,#shareView,#openFan,#closeFan,#loupe')});
+  if(el.id==='sea')seaStart=null;if(el.id==='slider'&&e.type==='change')sliderStart=null;
+ }
+ function after(e){
+  const prior=before.get(e);if(!prior||prior.skip||active.id!==prior.id||active.href!==location.href||restoring||familyMode||audience==='invalid')return;
+  if($('loupe')?.open){push(location.href,prior.state);active.piece=true;return}
+  if(prior.fullLink)showCard(selected);
+  const h=currentHash();if(!prior.hit&&!prior.fullLink&&!e.target.closest('.mention')&&(location.hash===h||(!location.hash&&h==='#eventail')))return;
+  push(h,prior.state);
+ }
+ function back(){if(active&&entries.has(active.previous)){history.back();return true}return false}
+ function fallback(){
+  if(back())return;
+  if(searching()){hideSearch();return}
+  if(card())centreOn(selected);else if(mode==='fan'&&root!==1)showQuarters([branch(root)]);
+  else if(mode!=='fan')fan();else{location.hash='#accueil';return}
+  register(false,currentHash(),null);scrollTo(0,0);
+ }
+ function restore(s){
+  quarters=s.quarters.slice();root=s.root;selected=s.selected;depth=s.depth;savedDepth=s.savedDepth;
+  if(s.mode==='fan'){
+   fan();if(s.card)document.body.classList.add('cardOnly');
+   if(s.full){enterFanScreen(false);restoreScroll=s.restoreScroll;if(s.hide)dismissFacts()}
+   fanView={...s.fan};if(!s.card)preserveFanCenter();
+  }else if(s.mode==='map'){
+   const m=s.map;atlas(m.scope,m.who,m.records);
+   if(m.chosen>=0&&(m.local||m.step<0))showPlace(m.chosen);
+   if(m.step>=0)seek(m.step,m.storyPerson);if(D[m.person])profile(m.person);
+   view={...m.view};paintMap();
+  }else openAtlas();
+  disclosures().forEach((el,k)=>{if(k<s.opened.length)el.open=s.opened[k]});
+  if(s.q!==null){$('q').value=s.q;lookup()}
+  if(s.piece){const t=triggers()[s.piece.trigger];if(t){t.click();tourneFeuille(s.piece.numPiece);zoomPiece(s.piece.agrandissement)}}
+  const token=revision;
+  function align(){if(token!==revision)return;scrolling.forEach((id,k)=>{const el=$(id);if(el){el.scrollLeft=s.scroll[k][0];el.scrollTop=s.scroll[k][1]}});strips().forEach((el,k)=>{if(s.nested[k])el.scrollTo(...s.nested[k])});
+   if(s.piece){$('papier').scrollTo(s.piece.x,s.piece.y);$('cartel').scrollTop=s.piece.note}
+   scrollTo(...s.position)}
+  align();requestAnimationFrame(align);
+ }
+ function navigate(){
+  if(!active)return;
+  const key=history.state?.atlasVisit,destination=entries.get(key);
+  if(destination===active&&active.href===location.href)return;
+  active.saved=snapshot();const old=active.id;restoring=true;revision++;seaStart=sliderStart=null;
+  try{
+   if(inFanScreen())leaveFanScreen(false);
+   if($('loupe')?.open)$('loupe').close();
+   document.body.classList.remove('searching');$('hits').replaceChildren();
+   if(destination&&destination.href===location.href&&destination.saved){active=destination;restore(active.saved)}
+   else{register(false,location.href,key?null:old);openAtlas();scrollTo(0,0)}
+  }finally{restoring=false}
+ }
+ window.addEventListener('popstate',e=>{if(e.state?.atlasVisit)navigate()});
+ window.addEventListener('hashchange',navigate);
+ window.addEventListener('pointerdown',e=>{revision++;if(e.target.id==='sea')seaStart=snapshot();if(e.target.id==='slider')sliderStart=snapshot()},true);
+ for(const name of ['click','change']){window.addEventListener(name,remember,true);window.addEventListener(name,after)}
+ $('q').addEventListener('focus',()=>{if(active&&!restoring&&!searching()&&location.hash!=='#recherche'){push(location.href,snapshot());active.search=true}},true);
+ function closePiece(e){if(!active?.piece||!e.isTrusted)return;e.preventDefault();e.stopImmediatePropagation();if(!back())$('loupe').close()}
+ $('retourPiece')?.addEventListener('click',closePiece,true);
+ $('loupe')?.addEventListener('cancel',closePiece);
+ return {start,fallback,close(){if(!active?.search||!back())hideSearch()}};
+})();
+
+openAtlas();trail.start();
 window.addEventListener('hashchange',()=>{if(mode==='accueil')$('halte').querySelector('a').focus({preventScroll:true});else if(location.hash!=='#recherche'&&document.activeElement===document.body)$('tabs').querySelector('.active')?.focus({preventScroll:true})});</script></html>
